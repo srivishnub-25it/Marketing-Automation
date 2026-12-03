@@ -1,0 +1,20 @@
+{
+  "name": "marketing-automation-system",
+  "version": "1.0.0",
+  "description": "AlcottPulse — Marketing Automation System (WD-CRM-005) for Data Alcott Systems",
+  "private": true,
+  "scripts": {
+    "start": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const root=process.cwd();const m={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};http.createServer((req,res)=>{const u=decodeURIComponent((req.url||'/').split('?')[0]);let f=path.resolve(root,u==='/'?'index.html':u.replace(/^\\/+/, ''));if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(root,'index.html');res.writeHead(200,{'Content-Type':m[path.extname(f).toLowerCase()]||'application/octet-stream'});fs.createReadStream(f).pipe(res)}).listen(3000,()=>console.log('AlcottPulse running at http://localhost:3000'))\"",
+    "dev": "npm start"
+  },
+  "keywords": [
+    "marketing-automation",
+    "crm",
+    "wd-crm-005",
+    "html5",
+    "css3",
+    "vanilla-javascript"
+  ],
+  "author": "Data Alcott Systems Intern",
+  "license": "MIT"
+}
